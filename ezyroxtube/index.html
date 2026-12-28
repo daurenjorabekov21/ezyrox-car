@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ezyrox AI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #070b14;
+      color: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .ai-app {
+      width: 100%;
+      max-width: 780px;
+      height: 88vh;
+      background: #0e1626;
+      border: 1px solid #1e2d4a;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 0 35px rgba(0, 212, 255, 0.12);
+    }
+
+    .ai-header {
+      background: #121d33;
+      padding: 16px 20px;
+      border-bottom: 1px solid #1e2d4a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #00f5a0;
+      box-shadow: 0 0 12px #00f5a0;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.7; }
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      color: #00d4ff;
+      letter-spacing: 0.5px;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .clear-btn {
+      background: #1b2a47;
+      color: #e2e8f0;
+      border: 1px solid #2e436e;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+
+    .clear-btn:hover {
+      background: #253961;
+      border-color: #00d4ff;
+    }
+
+    .quick-prompts {
+      padding: 10px 16px;
+      background: #0b1220;
+      border-bottom: 1px solid #19263f;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      background: #142038;
+      color: #cbd5e1;
+      border: 1px solid #25385c;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .chip:hover {
+      border-color: #00f5a0;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .chat-box {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      line-height: 1.5;
+      font-size: 14px;
+      animation: fadeIn 0.25s ease;
+      white-space: pre-line;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bot-msg {
+      align-self: flex-start;
+      background: #15223b;
+      border: 1px solid #24385e;
+      color: #f8fafc;
+      border-bottom-left-radius: 4px;
+    }
+
+    .user-msg {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #0099ff, #00d4ff);
+      color: #04101f;
+      font-weight: 600;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-form {
+      padding: 14px 16px;
+      background: #121d33;
+      border-top: 1px solid #1e2d4a;
+      display: flex;
+      gap: 10px;
+    }
+
+    .chat-input {
+      flex: 1;
+      background: #090f1c;
+      border: 1px solid #243659;
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .chat-input:focus {
+      border-color: #00d4ff;
+    }
+
+    .send-btn {
+      background: #00f5a0;
+      color: #051611;
+      border: none;
+      padding: 0 20px;
+      border-radius: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .send-btn:hover {
+      background: #33ffba;
+    }
+  </style>
+</head>
+<body>
+  <div class="ai-app">
+    <div class="ai-header">
+      <div class="brand">
+        <div class="dot"></div>
+        <div>
+          <h1>ezyrox AI</h1>
+          <p>Online • Tayyor mini-AI prototip</p>
+        </div>
+      </div>
+      <button class="clear-btn" id="clearBtn">Yangi chat</button>
+    </div>
+
+    <div class="quick-prompts">
+      <button class="chip" data-text="Salom, sen kimsan?">Salom, sen kimsan?</button>
+      <button class="chip" data-text="Kod yozishda yordam ber">Kod yozishda yordam ber</button>
+      <button class="chip" data-text="Bitta hazil ayt">Bitta hazil ayt</button>
+      <button class="chip" data-text="Menga g'oya ber">Menga g'oya ber</button>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+      <div class="msg bot-msg">Salom, Elnur! Men ezyrox AI prototipiman. Xohlagan narsani yoz — suhbatlashamiz yoki yangi funksiya qo‘shamiz!</div>
+    </div>
+
+    <form class="chat-form" id="chatForm">
+      <input
+        type="text"
+        class="chat-input"
+        id="chatInput"
+        placeholder="Xabar yozing..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="send-btn">Yuborish</button>
+    </form>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById("chatBox");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const chips = document.querySelectorAll(".chip");
+
+    function addMessage(text, sender) {
+      const div = document.createElement("div");
+      div.className = "msg " + (sender === "user" ? "user-msg" : "bot-msg");
+      div.textContent = text;
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function getAiReply(userText) {
+      const text = userText.toLowerCase();
+
+      if (text.includes("salom") || text.includes("assalom")) {
+        return "Salom! Qanday yordam bera olaman? Bugun qanaqa yangi loyiha qilamiz?";
+      }
+      if (text.includes("kim") || text.includes("ism")) {
+        return "Men ezyrox AI — Elnur yasagan mini-AI chat prototipiman!";
+      }
+      if (text.includes("kod") || text.includes("html") || text.includes("css") || text.includes("js") || text.includes("react")) {
+        return "Kod yozish bo‘yicha tayyorman! Qaysi bo‘limni (HTML, CSS, JavaScript yoki React) yaxshilaylik?";
+      }
+      if (text.includes("hazil") || text.includes("kulgili")) {
+        return "Dasturchi choy ichib turib: 'Kodim ishlayapti, demak biror joyda xato qilib qo‘yganman!' degan ekan 😂";
+      }
+      if (text.includes("g'oya") || text.includes("goya") || text.includes("fikr")) {
+        return "Mana g‘oya: ezyrox AI'ga 'Ovozli effekt', 'Dark/Light rejim' yoki chat tarixini saqlash funksiyasini qo‘shib ko‘r!";
+      }
+
+      return "Qiziqarli xabar: \"" + userText + "\". Agar xohlasang, shu savolga maxsus javob qoidasi yoki yangi tugma qo‘shib beraman!";
+    }
+
+    function sendMessage(text) {
+      const cleanText = text.trim();
+      if (!cleanText) return;
+
+      addMessage(cleanText, "user");
+      chatInput.value = "";
+
+      setTimeout(() => {
+        const reply = getAiReply(cleanText);
+        addMessage(reply, "bot");
+      }, 350);
+    }
+
+    chatForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      sendMessage(chatInput.value);
+    });
+
+    clearBtn.addEventListener("click", function () {
+      chatBox.innerHTML = "";
+      addMessage("Yangi chat boshlandi! Qanday yordam bera olaman?", "bot");
+    });
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", function () {
+        sendMessage(chip.getAttribute("data-text"));
+      });
+    });
+  </script>
+</body>
+</html>z
